@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Withercraft | Candidatura para Ajudante</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#0c0c11;--painel:#14141b;--campo:#0f0f15;--borda:#272733;--roxo:#7c5cf5;--texto:#f1f0f6;--suave:#9a98a8;--erro:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--fundo);color:var(--texto);min-height:100vh;padding:40px 16px;line-height:1.55}
+main{max-width:940px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);background:var(--painel);border:1px solid var(--borda);border-radius:16px;overflow:hidden}
+aside{padding:32px 24px;border-right:1px solid var(--borda);background:linear-gradient(170deg,#1d1633,#121218 60%)}
+.marca{font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+.marca span{color:#a78bfa}
+aside p{color:var(--suave);font-size:.85rem;margin-bottom:32px}
+ol{list-style:none;counter-reset:p;display:grid;gap:6px}
+ol li{counter-increment:p;display:flex;align-items:center;gap:12px;padding:8px 0;color:var(--suave);font-size:.9rem}
+ol li::before{content:counter(p);display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;border:1px solid var(--borda);font-size:.8rem}
+ol li.ativo{color:var(--texto);font-weight:600}
+ol li.ativo::before{background:var(--roxo);border-color:var(--roxo);color:#fff}
+ol li.feito::before{content:"✓";color:#a78bfa;border-color:var(--roxo)}
+.conteudo{padding:40px;min-height:620px}
+form{display:flex;flex-direction:column;min-height:100%}
+fieldset{border:0;display:none;min-width:0}
+fieldset.ativo{display:block}
+h1,h2{font-size:1.5rem;letter-spacing:-.02em;line-height:1.3}
+.sub{color:var(--suave);font-size:.92rem;margin:4px 0 28px}
+.grade{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+label{display:block;font-weight:500;font-size:.875rem;margin-bottom:20px}
+input,select,textarea{display:block;width:100%;margin-top:8px;padding:12px 14px;background:var(--campo);color:var(--texto);border:1px solid var(--borda);border-radius:8px;font:inherit;font-size:.95rem;color-scheme:dark}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--roxo);box-shadow:0 0 0 3px #7c5cf540}
+textarea{min-height:108px;resize:vertical}
+small{display:block;text-align:right;color:var(--suave);font-weight:400;font-size:.75rem;margin-top:4px}
+dl{border:1px solid var(--borda);border-radius:8px}
+dl div{padding:12px 16px;border-bottom:1px solid var(--borda)}
+dl div:last-child{border:0}
+dt{font-size:.78rem;color:var(--suave)}
+dd{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem}
+.aceite{display:flex;gap:10px;align-items:flex-start;margin-top:20px}
+.aceite input{width:16px;height:16px;margin-top:3px;accent-color:var(--roxo)}
+.rodape{margin-top:auto;padding-top:20px}
+.botoes{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--borda);padding-top:20px}
+button{font:600 .92rem Inter,system-ui,sans-serif;padding:12px 28px;border-radius:8px;border:1px solid var(--roxo);background:var(--roxo);color:#fff;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+button:focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}
+button:disabled{opacity:.6;cursor:wait}
+#voltar{background:transparent;border-color:var(--borda);color:var(--texto)}
+#avancar{margin-left:auto}
+#erro{color:var(--erro);font-size:.9rem;min-height:1.6em}
+#sucesso{text-align:center;padding-top:160px}
+.armadilha{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+@media(max-width:720px){
+body{padding:0}
+main{grid-template-columns:1fr;border:0;border-radius:0;min-height:100vh}
+aside{padding:20px;border:0;border-bottom:1px solid var(--borda)}
+aside p{margin-bottom:16px}
+ol{display:flex;justify-content:space-between}
+ol li span{display:none}
+.conteudo{padding:28px 20px}
+.grade{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main>
+<aside>
+  <div class="marca">Wither<span>craft</span></div>
+  <p>Candidatura para Ajudante</p>
+  <ol id="passos"><li><span>Dados pessoais</span></li><li><span>Disponibilidade</span></li><li><span>Perfil</span></li><li><span>Situações</span></li><li><span>Revisão</span></li></ol>
+</aside>
+
+<div class="conteudo">
+  <form id="form" novalidate>
+    <fieldset>
+      <h2>Dados pessoais</h2>
+      <p class="sub">Informe como podemos identificar e contatar você.</p>
+      <div class="grade">
+      <label>Nick no Minecraft<input name="nick" required maxlength="16" placeholder="Seu nick exato"></label>
+      <label>Usuário do Discord<input name="discord" required maxlength="37" placeholder="ex.: steve_mc"></label>
+      <label>Idade<input name="idade" type="number" required min="10" max="99"></label>
+      <label>Plataforma<select name="plataforma" required><option value="">Selecione</option><option>Java</option><option>Bedrock</option><option>Java e Bedrock</option></select></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <h2>Disponibilidade</h2>
+      <p class="sub">Quando você costuma estar no servidor?</p>
+      <label>Horas disponíveis por dia<select name="horas" required><option value="">Selecione</option><option>Até 2 horas</option><option>2 a 4 horas</option><option>Mais de 4 horas</option></select></label>
+      <label>Turno preferido<select name="turno" required><option value="">Selecione</option><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Madrugada</option></select></label>
+      <label>Tem microfone?<select name="microfone" required><option value="">Selecione</option><option>Sim</option><option>Não</option></select></label>
+    </fieldset>
+
+    <fieldset>
+      <h2>Seu perfil</h2>
+      <p class="sub">O Ajudante é o primeiro apoio dos jogadores.</p>
+      <label>Qual sua experiência como staff?<textarea name="experiencia" required maxlength="700" placeholder="Se não tiver, escreva que será a primeira vez."></textarea></label>
+      <label>Por que quer ser Ajudante?<textarea name="motivo" required maxlength="700" placeholder=""></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <h2>Situações do dia a dia</h2>
+      <p class="sub">Explique com suas palavras o que você faria.</p>
+      <label>Um novato não sabe como começar e pede ajuda.<textarea name="novato" required maxlength="700" placeholder=""></textarea></label>
+      <label>Um jogador está ofendendo outros no chat.<textarea name="ofensa" required maxlength="700" placeholder=""></textarea></label>
+      <label>Alguém é suspeito de usar hack.<textarea name="hack" required maxlength="700" placeholder=""></textarea></label>
+      <label>Um amigo seu está quebrando as regras.<textarea name="conflito" required maxlength="700" placeholder=""></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <h2>Revisão</h2>
+      <p class="sub">Confira suas respostas antes de enviar.</p>
+      <dl id="resumo"></dl>
+      <label class="aceite"><input type="checkbox" id="aceite" required>Confirmo que as respostas são verdadeiras.</label>
+    </fieldset>
+
+    <input class="armadilha" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="rodape">
+      <p id="erro" role="alert"></p>
+      <div class="botoes">
+        <button type="button" id="voltar">Voltar</button>
+        <button type="submit" id="avancar">Continuar</button>
+      </div>
+    </div>
+  </form>
+
+  <div id="sucesso" hidden>
+    <h2>Candidatura enviada</h2>
+    <p class="sub">A equipe vai analisar e, se aprovado, entrará em contato pelo Discord.</p>
+  </div>
+</div>
+</main>
+
+<script>
+const form = document.getElementById("form");
+const etapas = [...form.querySelectorAll("fieldset")];
+const passos = [...document.querySelectorAll("#passos li")];
+const voltar = document.getElementById("voltar");
+const avancar = document.getElementById("avancar");
+const erro = document.getElementById("erro");
+const campos = [...form.querySelectorAll("fieldset [name]")];
+const CHAVE = "withercraft-rascunho";
+let atual = 0;
+
+// Rascunho e contador de caracteres
+let rascunho = {};
+try { rascunho = JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch {}
+for (const c of campos) {
+  if (rascunho[c.name]) c.value = rascunho[c.name];
+  if (c.tagName === "TEXTAREA") {
+    const n = document.createElement("small");
+    const contar = () => n.textContent = `${c.value.length}/${c.maxLength}`;
+    c.addEventListener("input", contar);
+    contar();
+    c.after(n);
+  }
+}
+const valores = () => Object.fromEntries(new FormData(form));
+form.addEventListener("input", () => {
+  try { localStorage.setItem(CHAVE, JSON.stringify(valores())); } catch {}
+});
+
+function mostrar(i) {
+  atual = i;
+  etapas.forEach((e, n) => e.classList.toggle("ativo", n === i));
+  passos.forEach((p, n) => { p.classList.toggle("ativo", n === i); p.classList.toggle("feito", n < i); });
+  voltar.hidden = i === 0;
+  avancar.textContent = i === etapas.length - 1 ? "Enviar candidatura" : "Continuar";
+  erro.textContent = "";
+}
+
+function etapaValida() {
+  for (const c of etapas[atual].querySelectorAll("input,select,textarea")) {
+    if (c.type !== "checkbox") c.value = c.value.trim();
+    if (!c.checkValidity()) { c.reportValidity(); return false; }
+  }
+  return true;
+}
+
+function montarResumo() {
+  const dl = document.getElementById("resumo");
+  dl.replaceChildren(...campos.map(c => {
+    const div = document.createElement("div");
+    const dt = document.createElement("dt");
+    const dd = document.createElement("dd");
+    dt.textContent = c.closest("label").firstChild.textContent;
+    dd.textContent = c.value;
+    div.append(dt, dd);
+    return div;
+  }));
+}
+
+voltar.addEventListener("click", () => mostrar(atual - 1));
+
+form.addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if (!etapaValida()) return;
+  if (atual < etapas.length - 1) {
+    if (atual === etapas.length - 2) montarResumo();
+    mostrar(atual + 1);
+    scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  avancar.disabled = true;
+  avancar.textContent = "Enviando...";
+  erro.textContent = "";
+  try {
+    const r = await fetch("/api/enviar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(valores())
+    });
+    const resposta = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(resposta.erro || "Falha ao enviar. Tente novamente.");
+    try { localStorage.removeItem(CHAVE); } catch {}
+    form.hidden = true;
+    passos.forEach(p => p.classList.add("feito"));
+    document.getElementById("sucesso").hidden = false;
+  } catch (e) {
+    erro.textContent = e.message;
+    avancar.disabled = false;
+    avancar.textContent = "Enviar candidatura";
+  }
+});
+
+mostrar(0);
+</script>
+</body>
+</html>
